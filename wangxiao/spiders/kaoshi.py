@@ -5,12 +5,13 @@ import scrapy
 from scrapy.linkextractors import LinkExtractor
 
 from wangxiao.items import QuestionItem
+from scrapy_redis.spiders import RedisSpider
 
-
-class KaoshiSpider(scrapy.Spider):
+class KaoshiSpider(RedisSpider):
     name = "kaoshi"
     allowed_domains = ["wangxiao.cn"]
-    start_urls = ["https://ks.wangxiao.cn/"]
+    redis_key = "kaoshi:fbs:start_url"
+    # start_urls = ["https://ks.wangxiao.cn/"]
 
     def parse(self, resp, **kwargs):
         le=LinkExtractor(restrict_xpaths='//div[@class="send-title"]/a')
@@ -129,5 +130,6 @@ class KaoshiSpider(scrapy.Spider):
             t["text_analysis"]=text_analysis
             t["p_list"]=p_list
             t["p_name"]=point_name
+            print("boom!!!")
             yield t
 

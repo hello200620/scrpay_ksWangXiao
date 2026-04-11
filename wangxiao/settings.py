@@ -66,11 +66,12 @@ EXTENSIONS = {
 # Configure item pipelines
 # See https://docs.scrapy.org/en/latest/topics/item-pipeline.html
 ITEM_PIPELINES = {
-   "wangxiao.pipelines.WangxiaoPipeline": 301,
-   "wangxiao.pipelines.WangxiaoImagesPipeline": 300
+   # "wangxiao.pipelines.WangxiaoPipeline": 301,
+   # "wangxiao.pipelines.WangxiaoImagesPipeline": 300
+    "scrapy_redis.pipelines.RedisPipeline": 400,
 
 }
-IMAGES_STORE = "./"
+# IMAGES_STORE = "./"
 # Enable and configure the AutoThrottle extension (disabled by default)
 # See https://docs.scrapy.org/en/latest/topics/autothrottle.html
 #AUTOTHROTTLE_ENABLED = True
@@ -91,7 +92,18 @@ IMAGES_STORE = "./"
 #HTTPCACHE_DIR = "httpcache"
 #HTTPCACHE_IGNORE_HTTP_CODES = []
 #HTTPCACHE_STORAGE = "scrapy.extensions.httpcache.FilesystemCacheStorage"
-
+#布隆过滤器的配置
+DUPEFILTER_CLASS = "scrapy_redis_bloomfilter.dupefilter.RFPDupeFilter"
+BLOOMFILTER_BIT = 30
+BLOOMFILTER_HASH_NUMBER = 6
+BLOOMFILTER_KEY = "xuancheng_bloomfilter"
+#redis配置
+REDIS_HOST = "localhost"
+REDIS_PORT = 6379
+REDIS_DB = 8
+#redis_scrapy相关配置
+SCHEDULER="scrapy_redis.scheduler.Scheduler"
+SCHEDULER_PERSIST = True
 # Set settings whose default value is deprecated to a future-proof value
 TWISTED_REACTOR = "twisted.internet.asyncioreactor.AsyncioSelectorReactor"
 FEED_EXPORT_ENCODING = "utf-8"
